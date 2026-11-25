@@ -264,9 +264,7 @@ addCausalLinks <- function(D, CDB, SNOMED){
 	# Combine multiple findings by causal links
 	for (i in 1:nrow(C)){
 		if (C[i]$semType %in% root_types){
-			attr_rows <- intersect(
-				which(C$semType %in% root_types),
-				find_C_rows(findCause(D, C[i]$startword:C[i]$endword)))
+			attr_rows <- find_C_rows(findCause(D, C[i]$startword:C[i]$endword))
 			if (length(attr_rows) > 0){
 				d_pos <- C[attr_rows, list(d_pos = startword:endword),
 					by = .I]$d_pos
